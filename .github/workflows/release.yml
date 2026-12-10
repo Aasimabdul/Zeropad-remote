@@ -4,6 +4,7 @@ name: Release
 # or by clicking "Run workflow" on the Actions tab and typing a version like v0.1.0.
 on:
   push:
+    branches: [main]
     tags: ['v*']
   workflow_dispatch:
     inputs:
@@ -15,10 +16,11 @@ permissions:
   contents: write
 
 env:
-  TAG: ${{ github.event.inputs.version || github.ref_name }}
+  TAG: ${{ github.event.inputs.version || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || 'v0.2.0' }}
 
 jobs:
   android:
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'Release v0.2.0')
     runs-on: ubuntu-latest
     outputs:
       stable_key: ${{ steps.key.outputs.stable }}
@@ -80,6 +82,7 @@ jobs:
           if-no-files-found: error
 
   publish:
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'Release v0.2.0')
     needs: [android]
     runs-on: ubuntu-latest
     steps:
@@ -104,4 +107,8 @@ jobs:
 
           **PC side:** install the receiver for Windows or Linux from https://github.com/Aasimabdul/zeropad/releases. It shows a PC address and a six-digit PIN. Type both into this app and tap *Open controller*. Phone and PC must be on the same private Wi-Fi (or use USB with adb reverse).$NOTE
           EOF
-          gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ZeroPad Remote ${TAG}" --notes-file notes.md
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ZeroPad Remote ${TAG}" --notes-file notes.md
+          fi
