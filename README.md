@@ -1,41 +1,55 @@
 # ZeroPad Remote
 
-**ZeroPad Remote** is the Android app that turns your phone into an Xbox 360 style game controller for a PC. It sends touch input over your private Wi-Fi (or a USB cable through ADB) to the **ZeroPad receiver** running on Windows or Linux, which is in the separate repository [zeropad](https://github.com/Aasimabdul/zeropad).
+**Your phone becomes a touch gamepad for your PC.** ZeroPad Remote is the **Android controller app**: use its on-screen sticks, D-pad and buttons to send gamepad input to the ZeroPad receiver running on your Windows PC.
 
-> **Status: v0.2.0 development build.** Landscape touch controller with two sticks, D-pad, ABXY, shoulders, triggers and Start/Select. The joystick maths and the protocol are covered by unit tests. It has **not** yet been tried on a wide range of phones or with real games; please report what you see. Triggers are on/off, not analog. QR pairing is not done.
+> **Two apps, one setup:** install **ZeroPad on your Windows PC** and **ZeroPad Remote on your Android phone**. The phone app needs the PC receiver; installing only this APK is not enough.
 
-## Use it
+## Download the matching apps
 
-1. On the PC, install and start the receiver from [zeropad Releases](https://github.com/Aasimabdul/zeropad/releases). It shows a PC address and a six-digit PIN.
-2. Install the APK from [Releases](../../releases) on the phone.
-3. Type the PC address and PIN, tap *Open controller*. Phone and PC must be on the same private Wi-Fi.
+| Device | App | Download |
+|---|---|---|
+| Android phone | **ZeroPad Remote** — touch gamepad | [Download latest Android APK](https://github.com/Aasimabdul/Zeropad-remote/releases/latest) |
+| Windows PC | **ZeroPad** — receives input and connects it to supported games | [Download Windows installer or portable ZIP](https://github.com/Aasimabdul/Zeropad/releases/latest) |
 
-USB mode: enable USB debugging, connect the cable, run `adb reverse tcp:26761 tcp:26761` on the PC, and choose USB in the app.
+## Set it up
+1. On your Windows PC, download, install and open [ZeroPad](https://github.com/Aasimabdul/Zeropad/releases/latest). It displays the PC address and a six-digit pairing PIN.
+2. On your Android phone, download and install the [ZeroPad Remote APK](https://github.com/Aasimabdul/Zeropad-remote/releases/latest).
+3. Connect the phone and PC to the same trusted private Wi-Fi network.
+4. Open ZeroPad Remote, enter the PC address and PIN, and tap **Open controller**.
+5. Hold your phone in landscape and use the dual sticks, D-pad, ABXY, shoulder/trigger buttons, Start and Select.
 
-## Layout
+### Use a USB cable instead
+Enable USB debugging on Android, connect the phone to the PC, install Android platform-tools on Windows and run this command on the PC:
+```bash
+adb reverse tcp:26761 tcp:26761
+```
+Then select **USB** in ZeroPad Remote. This uses ADB forwarding; it is not native USB HID.
 
-- `android/` Kotlin + Jetpack Compose app (`com.simbuild.zeropadremote`; source namespace `com.simbuild.zeropad`)
-- `protocol/` copy of the wire protocol and `test-vectors.json` from the receiver repository
-- `assets/` icon sources
-- `.github/workflows/` Android CI and release
+## What it includes
+- Landscape touch controller layout.
+- Two analog sticks, D-pad, ABXY, shoulders, triggers, Start and Select.
+- Wi-Fi input transport and USB-over-ADB option.
+- Pairing using the receiver's six-digit PIN and HMAC-SHA256 authenticated packets.
+- Unit tests for joystick maths and shared protocol test vectors.
 
-## Keeping the two repositories in step
+## Important notes
+- **This app is the Android remote only.** For the Windows receiver, driver notes and PC setup, visit the [ZeroPad Windows repository](https://github.com/Aasimabdul/Zeropad).
+- Packets are authenticated but **not encrypted**. Use a trusted private network and never expose UDP port 26760 to the public internet.
+- Trigger controls currently work as on/off buttons, not analog pressure.
+- QR pairing is not available yet.
+- Automated build/unit tests do not prove compatibility with every phone or game. Real-device and real-game testing is still needed.
 
-The wire protocol is defined in the receiver repository (`zeropad/protocol`). When it changes there, copy `protocol/README.md` and `protocol/test-vectors.json` here. `SharedVectorsTest` signs the same vectors the receiver tests accept, so a drift shows up as a failing test in either repository.
+## Source and build
+- Android application ID: `com.simbuild.zeropadremote`
+- Kotlin + Jetpack Compose source; source namespace: `com.simbuild.zeropad`
+- `protocol/` mirrors the receiver protocol and test vectors from [ZeroPad](https://github.com/Aasimabdul/Zeropad).
 
-## Build
-
-Needs JDK 17 and Android SDK platform 35:
-
+Requires JDK 17 and Android SDK platform 35:
 ```bash
 gradle -p android assembleDebug
 gradle -p android testDebugUnitTest
 ```
-
-## Security
-
-The app sends HMAC-SHA256 authenticated packets keyed from the PIN. Packets are **not encrypted**: use a trusted private network and never expose UDP port 26760 to the internet.
+When the wire protocol changes in the receiver repository, copy `protocol/README.md` and `protocol/test-vectors.json` here. `SharedVectorsTest` checks that both apps agree on the protocol.
 
 ## License
-
 GPL-3.0. See [LICENSE](LICENSE) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
