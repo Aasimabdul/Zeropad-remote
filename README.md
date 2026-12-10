@@ -2,7 +2,7 @@
 
 **ZeroPad Remote** is the Android app that turns your phone into an Xbox 360 style game controller for a PC. It sends touch input over your private Wi-Fi (or a USB cable through ADB) to the **ZeroPad receiver** running on Windows or Linux, which is in the separate repository [zeropad](https://github.com/Aasimabdul/zeropad).
 
-> **Status: early release.** Landscape touch controller with two sticks, D-pad, ABXY, shoulders, triggers and Start/Select. The joystick maths and the protocol are covered by unit tests. It has **not** yet been tried on a wide range of phones or with real games; please report what you see. Triggers are on/off, not analog. QR pairing is not done.
+> **Status: v0.2.0 development build.** Landscape touch controller with two sticks, D-pad, ABXY, shoulders, triggers and Start/Select. The joystick maths and the protocol are covered by unit tests. It has **not** yet been tried on a wide range of phones or with real games; please report what you see. Triggers are on/off, not analog. QR pairing is not done.
 
 ## Use it
 
@@ -14,7 +14,7 @@ USB mode: enable USB debugging, connect the cable, run `adb reverse tcp:26761 tc
 
 ## Layout
 
-- `android/` Kotlin + Jetpack Compose app (`com.simbuild.zeropad`)
+- `android/` Kotlin + Jetpack Compose app (`com.simbuild.zeropadremote`; source namespace `com.simbuild.zeropad`)
 - `protocol/` copy of the wire protocol and `test-vectors.json` from the receiver repository
 - `assets/` icon sources
 - `.github/workflows/` Android CI and release
