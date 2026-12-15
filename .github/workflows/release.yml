@@ -4,7 +4,6 @@ name: Release
 # or by clicking "Run workflow" on the Actions tab and typing a version like v0.1.0.
 on:
   push:
-    branches: [main]
     tags: ['v*']
   workflow_dispatch:
     inputs:
@@ -96,6 +95,7 @@ jobs:
         run: |
           mkdir out
           find assets -type f -exec cp {} out/ \;
+          (cd out && sha256sum * > SHA256SUMS.txt)
           NOTE=""
           if [ "$STABLE" != "yes" ]; then
             NOTE=$'\n\nNote: this APK is signed with a one-off key, so a future ZeroPad release cannot install over it (uninstall first).'
