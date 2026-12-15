@@ -15,7 +15,7 @@
 1. On your Windows PC, download, install and open [ZeroPad](https://github.com/Aasimabdul/Zeropad/releases/latest). It displays the PC address and a six-digit pairing PIN.
 2. On your Android phone, download and install the [ZeroPad Remote APK](https://github.com/Aasimabdul/Zeropad-remote/releases/latest).
 3. Connect the phone and PC to the same trusted private Wi-Fi network.
-4. Open ZeroPad Remote, enter the PC address and PIN, and tap **Open controller**.
+4. Open ZeroPad Remote. For quick pairing, choose **Pair QR** in the Windows receiver and tap **Scan QR** in the Android app; alternatively, enter the PC address and six-digit PIN manually. Tap **Open controller**.
 5. Hold your phone in landscape and use the dual sticks, D-pad, ABXY, shoulder/trigger buttons, Start and Select.
 
 ### Use a USB cable instead
@@ -36,7 +36,7 @@ Then select **USB** in ZeroPad Remote. This uses ADB forwarding; it is not nativ
 - **This app is the Android remote only.** For the Windows receiver, driver notes and PC setup, visit the [ZeroPad Windows repository](https://github.com/Aasimabdul/Zeropad).
 - Packets are authenticated but **not encrypted**. Use a trusted private network and never expose UDP port 26760 to the public internet.
 - Trigger controls currently work as on/off buttons, not analog pressure.
-- QR pairing is not available yet.
+- QR pairing is supported: scan the pairing QR displayed by the Windows receiver, or enter the address and PIN manually.
 - Automated build/unit tests do not prove compatibility with every phone or game. Real-device and real-game testing is still needed.
 
 ## Source and build
