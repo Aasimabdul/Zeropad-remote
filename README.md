@@ -39,6 +39,11 @@ Then select **USB** in ZeroPad Remote. This uses ADB forwarding; it is not nativ
 - QR pairing is supported: scan the pairing QR displayed by the Windows receiver, or enter the address and PIN manually.
 - Automated build/unit tests do not prove compatibility with every phone or game. Real-device and real-game testing is still needed.
 
+## Release verification
+- Published APK releases include a `SHA256SUMS.txt` file so downloads can be checked for corruption.
+- The release workflow runs on version tags or manual dispatch, not ordinary pushes to `main`.
+- Verify the APK version and signing certificate before installing an update. If a release note says the APK uses a one-off signing key, it will not update an APK signed with a different key.
+
 ## Source and build
 - Android application ID: `com.simbuild.zeropadremote`
 - Kotlin + Jetpack Compose source; source namespace: `com.simbuild.zeropad`
